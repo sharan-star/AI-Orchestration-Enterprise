@@ -2,10 +2,6 @@
 
 ## Design and Implementation of an AI Orchestration Framework for Enterprise Decision Automation
 
-**Final Year Major Project**
-
----
-
 ## 📋 Table of Contents
 
 1. [Project Overview](#project-overview)
