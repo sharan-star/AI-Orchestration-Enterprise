@@ -17,7 +17,6 @@
 7. [Usage Guide](#usage-guide)
 8. [API Documentation](#api-documentation)
 9. [Workflow Examples](#workflow-examples)
-10. [Viva Explanation](#viva-explanation)
 
 ---
 
@@ -69,12 +68,14 @@ The system follows a three-tier architecture:
 ### Component Breakdown
 
 1. **Frontend (React)**
+
    - Admin dashboard for monitoring and management
    - Real-time workflow execution
    - Model status monitoring
    - Log viewing and analysis
 
 2. **Backend (Node.js + Express)**
+
    - REST API layer
    - Request routing and validation
    - Communication with Python AI engine
@@ -93,22 +94,26 @@ The system follows a three-tier architecture:
 ## 🛠️ Technology Stack
 
 ### Backend
+
 - **Node.js** (v14+)
 - **Express.js** - Web framework
 - **Axios** - HTTP client for Python API communication
 
 ### AI Engine
+
 - **Python** (3.8+)
 - **FastAPI** - Modern Python web framework
 - **Scikit-learn** - Machine learning models
 - **Pickle** - Model serialization
 
 ### Frontend
+
 - **React** (18+)
 - **React Router** - Client-side routing
 - **Vite** - Build tool and dev server
 
 ### Database
+
 - **JSON Files** - For logs and metadata (can be replaced with MongoDB)
 
 ---
@@ -175,9 +180,10 @@ AI-Orchestration-Enterprise/
 
 ## ✨ Features
 
-### Enterprise-Grade Features (For Viva Demonstration)
+### Enterprise-Grade Features
 
 **Advanced Patterns Implemented:**
+
 - ✅ **Circuit Breaker Pattern** - Prevents cascading failures
 - ✅ **Retry Pattern with Exponential Backoff** - Handles transient failures
 - ✅ **Saga/Compensation Pattern** - Distributed transaction management
@@ -189,9 +195,8 @@ AI-Orchestration-Enterprise/
 - ✅ **Timeout Management** - Per-step and workflow-level timeouts
 - ✅ **Comprehensive Error Handling** - Multi-level error recovery
 
-**See `ENTERPRISE_FEATURES.md` and `VIVA_EXPLANATION.md` for detailed explanations.**
-
 ### 1. Workflow Orchestration
+
 - Define workflows with multiple AI models
 - Sequential model execution with dependency management
 - Conditional workflow steps and branching
@@ -200,6 +205,7 @@ AI-Orchestration-Enterprise/
 - SLA tracking and enforcement
 
 ### 2. Business Rule Engine
+
 - Apply rules to model predictions with priority support
 - Make automated decisions (ALLOW, BLOCK, REJECT, REVIEW, ESCALATE)
 - Dynamic configurable thresholds (no code deployment needed)
@@ -209,18 +215,21 @@ AI-Orchestration-Enterprise/
 - Confidence score calculation
 
 ### 3. Model Management
+
 - Dynamic model loading from pickle files
 - Model registry with metadata
 - Health monitoring
 - Fallback dummy models for demonstration
 
 ### 4. Data Preprocessing
+
 - Text preprocessing for NLP models
 - Payment data transformation
 - Model-specific preprocessing
 - Data validation
 
 ### 5. Logging & Monitoring
+
 - Complete execution logs with context
 - Request tracking and lifecycle management
 - Comprehensive statistics and analytics
@@ -232,6 +241,7 @@ AI-Orchestration-Enterprise/
 - SLA compliance monitoring
 
 ### 6. RESTful APIs
+
 - FastAPI for Python engine
 - Express.js for Node.js backend
 - Comprehensive error handling
@@ -353,35 +363,44 @@ Base URL: `http://localhost:3000/api`
 #### Orchestration APIs
 
 **POST** `/orchestration`
+
 - Trigger a workflow execution
 - Body: `{ "request_type": "news_verification", "data": {...} }`
 
 **GET** `/orchestration/workflows`
+
 - Get all available workflows
 
 **GET** `/orchestration/workflows/:request_type`
+
 - Get specific workflow details
 
 **GET** `/orchestration/statistics`
+
 - Get orchestration statistics
 
 #### Model APIs
 
 **GET** `/models`
+
 - Get all registered models
 
 **GET** `/models/:model_name`
+
 - Get specific model details
 
 **GET** `/models/health`
+
 - Get model health status
 
 #### Log APIs
 
 **GET** `/logs`
+
 - Get execution logs (supports query params: `request_type`, `limit`, `start_date`, `end_date`)
 
 **GET** `/logs/:request_id`
+
 - Get specific log by request ID
 
 ### Python AI Engine APIs
@@ -399,10 +418,12 @@ All endpoints from Node.js backend are also available directly from Python engin
 **Request Type**: `news_verification`
 
 **Workflow Steps**:
+
 1. Fake News Detection Model
 2. Sentiment Analysis Model (if fake_news passes)
 
 **Input Data**:
+
 ```json
 {
   "title": "Breaking: Major Scientific Discovery",
@@ -413,6 +434,7 @@ All endpoints from Node.js backend are also available directly from Python engin
 ```
 
 **Output**:
+
 - Fake news prediction score
 - Sentiment analysis score
 - Final decision (ALLOW/BLOCK/REVIEW)
@@ -422,9 +444,11 @@ All endpoints from Node.js backend are also available directly from Python engin
 **Request Type**: `payment_processing`
 
 **Workflow Steps**:
+
 1. Fraud Detection Model
 
 **Input Data**:
+
 ```json
 {
   "amount": 5000,
@@ -436,6 +460,7 @@ All endpoints from Node.js backend are also available directly from Python engin
 ```
 
 **Output**:
+
 - Fraud prediction score
 - Final decision (ALLOW/REJECT/REVIEW)
 
@@ -444,9 +469,11 @@ All endpoints from Node.js backend are also available directly from Python engin
 **Request Type**: `content_moderation`
 
 **Workflow Steps**:
+
 1. Sentiment Analysis Model
 
 **Input Data**:
+
 ```json
 {
   "text": "This is a great product! I love it so much."
@@ -454,9 +481,9 @@ All endpoints from Node.js backend are also available directly from Python engin
 ```
 
 **Output**:
+
 - Sentiment score
 - Final decision (ALLOW/BLOCK/REVIEW)
-
 
 ## 🔧 Configuration
 
@@ -465,6 +492,7 @@ All endpoints from Node.js backend are also available directly from Python engin
 Create `.env` files in respective directories:
 
 **Backend (.env)**:
+
 ```
 PORT=3000
 AI_ENGINE_URL=http://localhost:8000
@@ -473,12 +501,14 @@ API_KEY=demo-api-key-12345
 ```
 
 **Frontend (.env)**:
+
 ```
 # Note: Vite uses VITE_ prefix instead of REACT_APP_
 VITE_API_URL=http://localhost:3000/api
 ```
 
 **AI Engine (.env)**:
+
 ```
 PORT=8000
 MODELS_DIR=./models
@@ -490,6 +520,7 @@ LOG_FILE=../database/workflow_logs.json
 ## 📊 Key Metrics
 
 The system tracks:
+
 - Total workflow executions
 - Average execution time
 - Executions by request type
@@ -516,12 +547,3 @@ The system tracks:
 - **JSON Storage**: Using JSON files for simplicity. Can be replaced with MongoDB.
 - **Authentication**: Basic authentication implemented. Enhance for production use.
 - **Error Handling**: Comprehensive error handling throughout the system.
-
----
-
-## 👥 Project Information
-
-**Project Type**: Final Year Major Project  
-**Domain**: Enterprise AI Orchestration  
-**Technology**: Full-Stack (React, Node.js, Python)  
-**Year**: 2024
