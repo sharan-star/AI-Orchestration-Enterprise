@@ -1,0 +1,86 @@
+[
+  {
+    "request_id": "8764ebbd-3051-4846-be71-de21dacfc042",
+    "timestamp": "2026-01-09T22:39:33.995242",
+    "request_type": "news_verification",
+    "input_data": {
+      "title": "Breaking: Major Scientific Discovery",
+      "content": "Scientists have made a groundbreaking discovery that will change everything.",
+      "source": "Science News",
+      "author": "Dr. Smith"
+    },
+    "workflow_results": [
+      {
+        "step": "fake_news_model",
+        "status": "error",
+        "error": "Prediction failed: name 'name' is not defined"
+      }
+    ],
+    "final_decision": "CONTINUE",
+    "execution_time_ms": 1.89,
+    "status": "completed"
+  },
+  {
+    "request_id": "31bbdfd0-9f30-49ef-b6f3-ea46cc0fbe89",
+    "timestamp": "2026-01-09T22:55:29.450755",
+    "request_type": "content_moderation",
+    "input_data": {
+      "text": "This is a great product! I love it so much."
+    },
+    "workflow_results": [
+      {
+        "step": "sentiment_model",
+        "status": "error",
+        "error": "Prediction failed: name 'name' is not defined"
+      }
+    ],
+    "final_decision": "CONTINUE",
+    "execution_time_ms": 0.0,
+    "status": "completed"
+  },
+  {
+    "request_id": "req_f26c91cb0e03",
+    "timestamp": "2026-01-10T13:34:12.626109",
+    "request_type": "compensation",
+    "input_data": {
+      "compensated_steps": 0
+    },
+    "workflow_results": [
+      {
+        "compensation": "applied"
+      }
+    ],
+    "final_decision": "COMPENSATED",
+    "execution_time_ms": 0.0,
+    "status": "completed"
+  },
+  {
+    "request_id": "req_f26c91cb0e03",
+    "timestamp": "2026-01-10T13:34:12.631210",
+    "request_type": "payment_processing",
+    "input_data": {
+      "amount": 5000,
+      "user_id": "user123",
+      "merchant": "Online Store",
+      "location": "domestic",
+      "ip_address": "192.168.1.1"
+    },
+    "workflow_results": [
+      {
+        "step": "fraud_model",
+        "step_id": "step_1_fraud_detection",
+        "status": "failed",
+        "prediction": null,
+        "decision": null,
+        "execution_time_ms": 3519.653081893921,
+        "retry_count": 3,
+        "error": "Failed after 3 retries: name 'name' is not defined",
+        "reason": "",
+        "metadata": {}
+      }
+    ],
+    "final_decision": "FAILED",
+    "execution_time_ms": 3524.75,
+    "status": "completed"
+  }
+]
